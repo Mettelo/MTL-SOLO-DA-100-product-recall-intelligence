@@ -1,13 +1,3 @@
 # Validation
 
-Complete test_results.csv and add five manual source spot checks with source row, calculation, expected and actual. Record all issues in outputs/quality_log.csv.
-
-T1 — Only 2025 dates and unique recall IDs in base.
-
-T2 — Bridge keys unique; missing tags explicitly Unknown.
-
-T3 — Tag counts distinct recall ID and ≤ overall count individually.
-
-T4 — Monthly unique recall totals reconcile; five source checks.
-
-T5 — No hazard occurrence rate, casualty statistics or risk ranking without exposure denominator.
+Run T1–T5 using [acceptance criteria](../../project/ACCEPTANCE_CRITERIA.md); record expected and actual, evidence, pass/fail/blocked and disposition. Add at least five checks to source_spot_checks.csv. Keep data_quality.csv and quality_log.csv in outputs. No material issue may be silently accepted.

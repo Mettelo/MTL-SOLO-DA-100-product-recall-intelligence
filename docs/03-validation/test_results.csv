@@ -1,6 +1,6 @@
 test_id,check,expected,actual,status,evidence,action
-T1,"Only 2025 dates and unique recall IDs in base.","Pass","","NOT_RUN","",""
-T2,"Bridge keys unique; missing tags explicitly Unknown.","Pass","","NOT_RUN","",""
-T3,"Tag counts distinct recall ID and ≤ overall count individually.","Pass","","NOT_RUN","",""
-T4,"Monthly unique recall totals reconcile; five source checks.","Pass","","NOT_RUN","",""
-T5,"No hazard occurrence rate, casualty statistics or risk ranking without exposure denominator.","Pass","","NOT_RUN","",""
+T1,"All base IDs unique, 2025 RecallDate only; log out-of-range and duplicate records, reconcile count to source filtered response.","All base IDs unique, 2025 RecallDate only; log out-of-range and duplicate records, reconcile count to source filtered response.","","NOT_RUN","",""
+T2,"Each hazard/category bridge pair unique; Unknown only when no valid tag; bridge ID exists in base; no cross-join multiplication.","Each hazard/category bridge pair unique; Unknown only when no valid tag; bridge ID exists in base; no cross-join multiplication.","","NOT_RUN","",""
+T3,"Each tag distinct count ≤ total base count; share=tag/total; monthly distinct totals sum exactly to base, tag shares may sum >100%.","Each tag distinct count ≤ total base count; share=tag/total; monthly distinct totals sum exactly to base, tag shares may sum >100%.","","NOT_RUN","",""
+T4,"12 monthly rows, known hazard priority rank/count and months_present reproducible; unknown coverage count separately; 5 source checks across months/categories.","12 monthly rows, known hazard priority rank/count and months_present reproducible; unknown coverage count separately; 5 source checks across months/categories.","","NOT_RUN","",""
+T5,"Use short coding labels and source evidence only; no consumer contacts, injury statistics, photos or defect-risk rate comparisons.","Use short coding labels and source evidence only; no consumer contacts, injury statistics, photos or defect-risk rate comparisons.","","NOT_RUN","",""

@@ -9,4 +9,6 @@
 | Recommendations | 10 | Specific actions tied to evidence, role, timing and monitoring |
 | Reproducibility and ethics | 5 | Run instructions, source attribution, privacy and source limitations |
 
-Suggested pass: ≥70/100 and AC1–AC6 complete. Fabricated data, undisclosed material errors, privacy violations or non-reproducible results block acceptance regardless of score. This is a challenge assessment, not a professional certification.
+Suggested pass: ≥70/100 and A1–A6 complete. Fabricated data, undisclosed material errors, privacy violations or non-reproducible results block acceptance regardless of score. This is a challenge assessment, not a professional certification.
+
+Mandatory data readiness, complete output contract and the assigned Mettelo delivery repository are release gates, not optional marks. A score above 70 cannot override material validation failure.

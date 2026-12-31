@@ -1,0 +1,3 @@
+# Mettelo quality review — 31 December 2026
+
+Reviewed the live README, brief, data download instructions, deliverables, acceptance criteria and submission guide against the existing MTL-SOLO-DA-073 challenge standard. Strengthened the problem statement, scoped prioritisation, exact supporting outputs, test evidence, data readiness gate, beginner walkthrough, and solo delivery repository inside Mettelo. All analysis deliverables remain participant work; no results are supplied. Data status remains as recorded in [access verification](../data/ACCESS_VERIFICATION.md); approval is conditional on actual input validation. Naming pattern is recommended unless Mettelo has assigned a repository.

@@ -7,18 +7,12 @@
 - SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
 
 ## Exact project workflow
-1. Parse JSON response; filter exactly 2025 by RecallDate, validate distinct RecallID; keep dates and factual categories only.
-2. Create distinct recall-hazard and recall-product-category bridge rows using the [hazard coding guide](HAZARD_CODING_GUIDE.md); map blank to Unknown; avoid exploding both arrays into a cross join.
-3. Count distinct recalls monthly, by hazard and product category; calculate share = distinct tagged recalls/total unique recalls; multi-tag shares may exceed 100% when summed.
-4. Identify persistent and concentrated hazard themes; use source recall detail for five verification samples, not images or injury narratives.
-5. Recommend three supplier review themes, owner and monitoring metric, recognising no denominator for product risk.
+1. Download JSON response and expand only RecallID, RecallNumber, RecallDate and separate arrays. Excel Power Query: create base query of IDs/dates; create reference queries for Hazards and Products separately, expand only one array per query.
+2. Use project/HAZARD_CODING_GUIDE.md to build categorical mapping. Keep a record of rule and review flag; do not use full prose as chart category. Assign Unknown when no supported label.
+3. De-duplicate pair keys, group distinct IDs by code; calculate shares against base count. Create month table with all 12 months, left join counts only after confirming complete response.
 
+**Scope**: US CPSC recalls dated 1 Jan–31 Dec 2025; recall notices, not market exposure or product defect rate; no injury detail, consumer contacts or images.
 
+**Illustrative calculation:** A recall with electrical and fire tags counts once overall and once in each relevant tag, so total tag counts may exceed recall count.
 
-**Expected cleaned grain:** one recall ID for total; separate recall × distinct hazard/category tags. **Columns:** `recall_id,recall_number,recall_date,month`. Save to `data/processed/clean_data.csv`.
-
-**Output columns:** `dimension,label,distinct_recalls,share_of_recalls,rank`. Save to `outputs/summary.csv`.
-
-**Worked example — not source data:** A recall with electrical and fire tags counts once overall and once in each relevant tag, so total tag counts may exceed recall count.
-
-Use source documentation for definitions. Do not quietly drop rows: record exclusions and reasons. Avoid putting raw external data into your public repository unless redistribution is permitted.
+**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.

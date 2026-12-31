@@ -1,7 +1,15 @@
-# Submission guide
+# Submission guide — MTL-SOLO-DA-100
 
-1. Verify all six deliverables; check every result and file path.
-2. Ensure the source register, analysis and report contain proper attribution; remove credentials and disallowed raw data.
-3. Run analysis from clean workspace, confirm outputs and T1–T5; document anything not run.
-4. Complete FINAL_SUBMISSION.md and send your own repository/workspace link through the Mettelo project submission process. If you use Git, commit your final version; optionally tag `submission-v1`.
-5. Use [rubric](../project/ASSESSMENT_RUBRIC.md) to self-review.
+Before submission review [D1–D6](../project/DELIVERABLES.md), [acceptance criteria](../project/ACCEPTANCE_CRITERIA.md) and [rubric](../project/ASSESSMENT_RUBRIC.md).
+
+## Required delivery repository (solo)
+
+Create **your own project delivery repository under the Mettelo GitHub organisation**, not on the master brief and not in a team repository. Suggested naming convention for this batch: `MTL-SOLO-DA-100-<github-username>` (replace the placeholder with your GitHub username; use the exact assigned name if Mettelo has already provisioned one). The repository must be private unless Mettelo explicitly authorises public release. Do not create another project if one was assigned to you.
+
+1. Accept Mettelo's GitHub organisation invitation and sign in to the correct account. Open [Mettelo repositories](https://github.com/orgs/Mettelo/repositories). If an assigned delivery repository exists, open it; otherwise select New repository, set Owner to **Mettelo**, name it as above and choose Private. If the Owner or New button is unavailable, request provisioning/access through Mettelo support; do not bypass permissions or submit a personal namespace instead.
+2. Download the master challenge via Code > Download ZIP (or clone if permitted); extract to your local workspace. Bring the project structure into your assigned delivery repository, keeping its brief intact. Do not commit to `Mettelo/MTL-SOLO-DA-100-product-recall-intelligence`. Exclude original restricted/large data, credentials and personal fields. Record approved portal path and data acquisition steps in the manifest.
+3. Add your authored files under the prescribed paths, not only screenshots or a dashboard link. Use GitHub Desktop, Git CLI or GitHub web Upload files (small permitted files). For CLI after cloning your **delivery** repo: `git add .`, `git status`, inspect for secrets/raw data, then `git commit -m "Complete MTL-SOLO-DA-100 solo project"`, `git push origin main` (use actual default branch if different). Verify GitHub shows your final files.
+4. Complete `submission/FINAL_SUBMISSION.md` (provide planned tag and tag URL; record exact final SHA in portal after tagging, since a commit cannot contain its own SHA) and `CONTRIBUTIONS.md`; commit and push them. Create tag `v1.0-mettelo-submission` at that final commit via GitHub release/tag or `git tag v1.0-mettelo-submission && git push origin v1.0-mettelo-submission`. Do not move an already submitted tag; use a new version for requested corrections.
+5. Submit the delivery repository URL (`https://github.com/Mettelo/MTL-SOLO-DA-100-<github-username>` with your actual username or assigned name), tag, exact commit SHA and final submission file link via the designated Mettelo project submission channel. Ensure authorised Mettelo reviewers can access the repository and referenced data pack; do not make private data public. If no submission control is available, ask Mettelo support for the designated route rather than inventing a portal URL.
+
+The naming convention above is a recommended convention, not a claim about repository creation permissions or current portal functionality.

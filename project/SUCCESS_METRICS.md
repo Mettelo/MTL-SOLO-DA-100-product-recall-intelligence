@@ -1,22 +1,8 @@
 # Success metrics
 
-| Metric | Required outcome |
-|---|---|
-| Business questions | 5/5 answered; each numerical claim traceable |
-| Input traceability | 100% of input files attributed with source, version and retrieval date |
-| Output completeness | D1–D6 delivered at exact paths or equivalents clearly mapped |
-| Quality | T1–T5 recorded; at least five manual source checks; no unexplained material issue |
-| Business usefulness | 2–3 actions with evidence, owner, timescale and follow-up KPI, linked to Product Quality Lead's decision |
-
-## Analytical success
-T1 — Only 2025 dates and unique recall IDs in base.
-
-T2 — Bridge keys unique; missing tags explicitly Unknown.
-
-T3 — Tag counts distinct recall ID and ≤ overall count individually.
-
-T4 — Monthly unique recall totals reconcile; five source checks.
-
-T5 — No hazard occurrence rate, casualty statistics or risk ranking without exposure denominator.
-
-These are acceptance targets for the analysis, not promises of performance improvement. The measured results are for the participant to discover.
+- 5/5 questions have numerical and evidence-linked answers; if data prevents an answer, report the blocker explicitly.
+- 100% approved source files recorded, opened and mapped. Scope reconciles with documented exceptions.
+- D1–D6 delivered; exact summary/supporting table schemas and three specified charts.
+- Five validation tests executed plus at least five independent source checks; no material unresolved errors.
+- Business decision: Rank non-Unknown hazard codes by distinct recall count (tie alphabetical), show share and number of months present. Select up to three supported hazard themes; if missing coding is substantial, recommend an additional data-quality review rather than treating Unknown as a hazard priority. For each give a supplier assurance question, documentation request and monitoring cadence.
+- Assigned Mettelo delivery repository, exact tag and commit SHA verified. No promised real-world improvements or fabricated KPI target.

@@ -4,7 +4,7 @@
 
 | Local filename | Official source |
 |---|---|
-| `cpsc_recalls_2025.json` | [Open/download](https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31) |
+| `cpsc_recalls_2025.json` | [Save file / open](https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31) |
 
 **Publisher page:** [Source and documentation](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information)
 
@@ -22,3 +22,6 @@ Click API URL; save response as cpsc_recalls_2025.json; use browser Save As or d
 
 
 **Analytical grain:** one recall ID for total; separate recall × distinct hazard/category tags. Use only data in the scoped cohort; do not substitute unrelated datasets.
+
+
+For browser previews or API responses, follow the [download and save-to-file instructions](DOWNLOAD_GUIDE.md).

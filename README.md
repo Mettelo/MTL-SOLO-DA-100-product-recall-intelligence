@@ -17,9 +17,11 @@ Create a 2025 recall intelligence assessment that identifies recurring coded haz
 
 **Data availability:** The official source is identified; the exact downloaded payload is still pending validation by Mettelo. Use the approved data pack once available or the specified official download if accessible. If neither opens, report the issue before starting.
 
+**How to save the file:** Right-click the exact API link below and choose **Save link as…** (Edge/Chrome on Windows); save with the listed filename. A JSON response opening as text is expected. If the browser will not save the response correctly, use the [file-download commands](data/DOWNLOAD_GUIDE.md#save-the-exact-files-on-windows).
+
 | Save as | Download / source |
 |---|---|
-| `cpsc_recalls_2025.json` | [Open/download](https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31) |
+| `cpsc_recalls_2025.json` | [Save file / open](https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31) |
 
 Open the date-filtered CPSC recall API response and save the JSON as `cpsc_recalls_2025.json`. Required fields: RecallID, RecallNumber, RecallDate, product type/category or short name as needed, and hazard names or descriptors. Use the [hazard coding guide](project/HAZARD_CODING_GUIDE.md) for consistent factual labels. If API access fails, use the official API documentation and the same date filter or request the Mettelo pack; do not substitute a partial sample.
 

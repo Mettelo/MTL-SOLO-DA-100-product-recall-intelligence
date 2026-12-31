@@ -1,59 +1,35 @@
-# Analysis specification — Consumer Product Recall Intelligence
+# Analytical requirements — Product Recall Intelligence
 
-## Decision
-Rank non-Unknown hazard codes by distinct recall count (tie alphabetical), show share and number of months present. Select up to three supported hazard themes; if missing coding is substantial, recommend an additional data-quality review rather than treating Unknown as a hazard priority. For each give a supplier assurance question, documentation request and monitoring cadence.
+## Assignment
+Create a 2025 recall intelligence assessment that identifies recurring coded hazard themes and broad product categories, then recommend up to three supplier assurance priorities based on the number and recurrence of distinct published recall notices.
 
-## Walkthrough
-1. Download JSON response and expand only RecallID, RecallNumber, RecallDate and separate arrays. Excel Power Query: create base query of IDs/dates; create reference queries for Hazards and Products separately, expand only one array per query.
-2. Use project/HAZARD_CODING_GUIDE.md to build categorical mapping. Keep a record of rule and review flag; do not use full prose as chart category. Assign Unknown when no supported label.
-3. De-duplicate pair keys, group distinct IDs by code; calculate shares against base count. Create month table with all 12 months, left join counts only after confirming complete response.
+## Scope
+US Consumer Product Safety Commission published recall notices dated 1 January–31 December 2025. Count distinct RecallID, with separate hazard and product tag mappings. Use factual categorical labels only; no injury/casualty detail, consumer contacts, images, exposure estimates or product defect-rate comparisons.
 
-**Illustrative calculation (fictional):** A recall with electrical and fire tags counts once overall and once in each relevant tag, so total tag counts may exceed recall count.
+## Requirements
+1. Establish a unique recall-date dataset and count distinct notices by month, including a zero month only where complete source coverage supports it.
+2. Categorise hazard and product descriptions into documented, consistent labels; preserve unknown or ambiguous cases and avoid multiplying hazard × product children.
+3. Identify the recurring known hazard themes and broad categories using distinct-recall counts and shares of all notices. Quantify unknown coverage; multi-label counts may overlap.
+4. Select up to three assurance themes using count and recurrence across months, explain the data caveats and identify a supplier evidence question for each.
 
-## Output contract
-| ID | Required files | Specific acceptance evidence |
-|---|---|---|
-| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
-| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one recall ID for total; separate recall × distinct hazard/category tags; all filters/formulas/exclusion logic documented. |
-| D3 | `outputs/summary.csv`, `outputs/monthly_recalls.csv`, `outputs/recall_theme_priority.csv`, `data/processed/recall_hazard_bridge.csv`, `data/processed/recall_category_bridge.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
-| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
-| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
-| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
+## Expected evidence
+### Deliverable 1 — Recall notice and theme analysis
+- An editable notice-level dataset with a separate unique recall–hazard mapping and recall–product-category mapping. Produce a monthly recall count table, distinct count and share for each coded theme, and explicit unknown-category coverage.
+- Document coding rules, exclusions, deduplication, and representative source notice checks. Retain only factual identifiers/dates and necessary short category labels.
 
-### Exact CSV outputs
+Acceptable format: an editable workbook, SQL project, notebook/script, BI model, or equivalent working analysis with accessible supporting data or source references.
 
-| Path | Columns in order | Grain/required coverage |
-|---|---|---|
-| `data/processed/clean_data.csv` | `recall_id,recall_number,recall_date,month` | one recall ID for total; separate recall × distinct hazard/category tags |
-| `outputs/summary.csv` | `dimension,label,distinct_recalls,share_of_recalls,rank` | one row per hazard/category code, dimension identifies hazard or product; Unknown explicit |
-| `outputs/monthly_recalls.csv` | `month,distinct_recalls,unknown_hazard_recalls,unknown_category_recalls` | 12 rows, Jan–Dec (zero counts only when complete source confirms no notices). |
-| `outputs/recall_theme_priority.csv` | `hazard_code,distinct_recalls,share_of_recalls,months_present,review_rank,evidence_request` | Up to three known themes; no casualty or risk estimate. |
-| `data/processed/recall_hazard_bridge.csv` | `recall_id,hazard_code,rule,evidence_url,review_flag` | One row per distinct recall/hazard code. |
-| `data/processed/recall_category_bridge.csv` | `recall_id,category,rule,evidence_url,review_flag` | One row per distinct recall/category. |
-| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
-| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
-| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
+### Deliverable 2 — Product recall intelligence review
+- A recall intelligence report or dashboard showing monthly notice counts, recurring known hazard themes and broad category distribution, including the extent of unknown or ambiguous coding. Highlight the evidence behind the three proposed themes.
+- Label every count as distinct published recall notices and explain why overlap and lack of exposure denominator prevent product-risk conclusions.
 
-Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
+Acceptable format: dashboard, analytical report or presentation, with supporting figures/tables and an accessible export or preview if the authoring platform requires a licence or login.
 
-### Decision pack
-- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
-- Chart 1: Unique monthly recall notices across 2025.
-- Chart 2: Known hazard codes ranked by distinct recall count, Unknown separate.
-- Chart 3: Product category count and missing-coding coverage.
-- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
-- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
+### Deliverable 3 — Supplier assurance review plan
+- A supplier assurance review plan for up to three known themes. For each show actual recall count/share and recurrence, one specific supplier question, evidence to request, accountable quality role and review cadence.
 
-## Questions
-Q1. How many unique notices were published per month in 2025?
+Acceptable format: concise action brief, written recommendations or a clearly labelled recommendation section within Deliverable 2. The three outcomes must be identifiable; they need not be three separate files.
 
-Q2. Which coded hazard themes have largest distinct notice counts?
+You may use any suitable analytical or reporting tools, including Excel, Power BI, Tableau, SQL, Python, R, Google Sheets, or a combination. A dashboard is not mandatory if an analytical report communicates the required evidence clearly. No specific language, software licence, dashboard layout or file format is prescribed. The submitted analytical work must be editable or reproducible with the chosen tools; a screenshot alone is not sufficient.
 
-Q3. Which broad product categories appear most frequently?
-
-Q4. How many notices have missing/unknown hazard or product category coding?
-
-Q5. Which three themes warrant supplier assurance review, and what evidence should be requested?
-
-## Validation
-See [acceptance criteria](ACCEPTANCE_CRITERIA.md).
+The example headers in templates/ are optional structures. Preserve the analytical meaning and coverage of the deliverables, not a particular CSV header order.

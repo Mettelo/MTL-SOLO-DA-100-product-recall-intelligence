@@ -1,3 +1,3 @@
-# Validation
+# Validation (optional folder)
 
-Run T1–T5 using [acceptance criteria](../../project/ACCEPTANCE_CRITERIA.md); record expected and actual, evidence, pass/fail/blocked and disposition. Add at least five checks to source_spot_checks.csv. Keep data_quality.csv and quality_log.csv in outputs. No material issue may be silently accepted.
+Demonstrate the [acceptance criteria](../../project/ACCEPTANCE_CRITERIA.md) using actual checks against source values, reconciliations and calculation evidence. You can use the provided log templates, a workbook verification sheet, notebook checks or equivalent. Separate CSV logs and a fixed number of sample checks are not mandatory; checks must be sufficient to establish the critical measures.

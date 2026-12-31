@@ -1,18 +1,13 @@
-# Local build guide
+# Working approach
 
-## Choose your workflow
+You may use any suitable analytical or reporting tools, including Excel, Power BI, Tableau, SQL, Python, R, Google Sheets, or a combination. A dashboard is not mandatory if an analytical report communicates the required evidence clearly. No specific language, software licence, dashboard layout or file format is prescribed. The submitted analytical work must be editable or reproducible with the chosen tools; a screenshot alone is not sufficient.
 
-- Excel: Data > Get Data > From Text/CSV, JSON or Workbook. For semicolon CSV set delimiter; for JSON expand list/record in Power Query. Save original data separately and add calculated columns/pivots on new sheets. LibreOffice works for CSV; use Python to flatten JSON if needed.
-- Python: install Python 3, then optionally `python -m pip install pandas openpyxl matplotlib`. Place your notebook/script in analysis/ and use relative paths. Export CSV with headers and without row index. No cloud credential needed.
-- SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
+The [project brief](PROJECT_BRIEF.md) specifies the problem; the [data guide](../data/DOWNLOAD_GUIDE.md) identifies source files and access routes. Prepare the data at the scope and grain in the brief, document decisions and validate the critical measures against the source. Choose how to implement the analysis and communicate the results.
 
-## Exact project workflow
-1. Download JSON response and expand only RecallID, RecallNumber, RecallDate and separate arrays. Excel Power Query: create base query of IDs/dates; create reference queries for Hazards and Products separately, expand only one array per query.
-2. Use project/HAZARD_CODING_GUIDE.md to build categorical mapping. Keep a record of rule and review flag; do not use full prose as chart category. Assign Unknown when no supported label.
-3. De-duplicate pair keys, group distinct IDs by code; calculate shares against base count. Create month table with all 12 months, left join counts only after confirming complete response.
+## Project-specific requirements
+1. Establish a unique recall-date dataset and count distinct notices by month, including a zero month only where complete source coverage supports it.
+2. Categorise hazard and product descriptions into documented, consistent labels; preserve unknown or ambiguous cases and avoid multiplying hazard × product children.
+3. Identify the recurring known hazard themes and broad categories using distinct-recall counts and shares of all notices. Quantify unknown coverage; multi-label counts may overlap.
+4. Select up to three assurance themes using count and recurrence across months, explain the data caveats and identify a supplier evidence question for each.
 
-**Scope**: US CPSC recalls dated 1 Jan–31 Dec 2025; recall notices, not market exposure or product defect rate; no injury detail, consumer contacts or images.
-
-**Illustrative calculation:** A recall with electrical and fire tags counts once overall and once in each relevant tag, so total tag counts may exceed recall count.
-
-**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.
+Use the [deliverable requirements](DELIVERABLES.md) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) to verify your work before submission. The repository folders and templates are optional organisational aids.

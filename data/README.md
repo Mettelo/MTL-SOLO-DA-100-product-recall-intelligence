@@ -1,24 +1,5 @@
-# Data
+# Data access
 
-## Exact input files
+Open the date-filtered CPSC recall API response and save the JSON as `cpsc_recalls_2025.json`. Required fields: RecallID, RecallNumber, RecallDate, product type/category or short name as needed, and hazard names or descriptors. Use the [hazard coding guide](../project/HAZARD_CODING_GUIDE.md) for consistent factual labels. If API access fails, use the official API documentation and the same date filter or request the Mettelo pack; do not substitute a partial sample.
 
-| Local filename | Official source |
-|---|---|
-| `cpsc_recalls_2025.json` | [Open/download](https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31) |
-
-**Publisher page:** [Source and documentation](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information)
-
-**Fallback:** [Publisher or documented alternative](https://catalog.data.gov/dataset/cpsc-recalls-data-service)
-
-**Expected size/scope:** One year of JSON notices; small relative to full historical feed.
-
-Click API URL; save response as cpsc_recalls_2025.json; use browser Save As or downloaded file. If API is unavailable, use CPSC API information from data.gov and retry with date filters; search https://www.cpsc.gov/Recalls by date to manually validate records, not substitute a partial sample without approval.
-
-**Required data fields:** RecallID, RecallNumber, RecallDate, Products[].Type/CategoryID or Name if needed, Hazards[].Name (or hazard descriptor per guide), Remedies[].Name; keep only necessary factual labels.
-
-**Licence and attribution:** US CPSC public federal factual recall data (data.gov public-domain listing); cite CPSC, dates and RecallID; avoid third-party photos, text reproduction and trademarks.
-
-**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
-
-
-Never edit the original files. Process a separate copy in data/processed. Record actual download date, source revision, row counts, SHA-256 where possible and any transformations in [source manifest](source_manifest.csv).
+[Exact download guide](DOWNLOAD_GUIDE.md) · [Source register](SOURCE_REGISTER.md) · [Access verification](ACCESS_VERIFICATION.md). Data status is recorded separately. Source manifest and processed-data folders are optional working structures; provenance and actual input validation remain required.

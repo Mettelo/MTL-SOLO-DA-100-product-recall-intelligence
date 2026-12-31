@@ -1,3 +1,3 @@
-# Processed data
+# Processed data (optional folder)
 
-Create `clean_data.csv` after the documented transformations. Grain: one recall ID for total; separate recall × distinct hazard/category tags. Header: `recall_id,recall_number,recall_date,month`. Preserve raw input and record exclusions. Do not treat empty templates as input.
+Keep reusable processed data or evidence tables here if the data licence and privacy constraints permit. A workbook, BI model, database or code-based transformation is also acceptable; document the input sources and how the results can be reproduced. Do not commit restricted or personal data.

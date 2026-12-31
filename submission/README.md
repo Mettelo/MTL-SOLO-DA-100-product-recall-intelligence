@@ -1,3 +1,3 @@
 # Submission
 
-Follow [submission guide](SUBMISSION_GUIDE.md). Create or use your assigned private Mettelo delivery repository, not a personal namespace or master challenge. Complete [final submission](FINAL_SUBMISSION.md), tag the final commit and provide exact SHA and accessible links through Mettelo's designated submission channel.
+Use [submission guide](SUBMISSION_GUIDE.md) and optionally [final submission template](FINAL_SUBMISSION.md). Deliver your three business outcomes in the assigned private Mettelo repository. A personal namespace is not a substitute; request provisioning if required.

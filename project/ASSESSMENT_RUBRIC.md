@@ -1,14 +1,11 @@
 # Assessment rubric (100 points)
 
-| Area | Points | Full-credit evidence |
+| Assessment area | Weight | Full-credit evidence |
 |---|---:|---|
-| Data and scope | 20 | Correct source/period, reproducible acquisition, field mapping, completeness and exclusions |
-| Analytical correctness | 30 | Correct grain, calculations, filters, denominators and all Q1–Q5 answers |
-| Validation | 20 | T1–T5 recorded, 5 spot checks, reconciliation and defensible treatments |
-| Communication | 15 | Clear charts (Monthly recall counts, leading hazard tags, product categories), quantitative concise business report |
-| Recommendations | 10 | Specific actions tied to evidence, role, timing and monitoring |
-| Reproducibility and ethics | 5 | Run instructions, source attribution, privacy and source limitations |
+| Data and analytical scope | 20 | Correct source, cohort, time period, grain, provenance and exclusions. |
+| Analytical quality (D1) | 35 | All requirements addressed, correct measures, valid denominators/comparisons and traceable calculations. |
+| Decision product (D2) | 25 | Clear stakeholder-focused interpretation of actual results; meaningful comparisons, appropriate visuals/tables and transparent limitations. |
+| Recommendation (D3) | 15 | Specific, prioritised and actionable recommendation with quantitative evidence, appropriate next step and scope limits. |
+| Reproducibility and responsible handling | 5 | Accessible original work, clear source references, representative checks and disclosed limitations; no prohibited data. |
 
-Suggested pass: ≥70/100 and A1–A6 complete. Fabricated data, undisclosed material errors, privacy violations or non-reproducible results block acceptance regardless of score. This is a challenge assessment, not a professional certification.
-
-Mandatory data readiness, complete output contract and the assigned Mettelo delivery repository are release gates, not optional marks. A score above 70 cannot override material validation failure.
+Suggested review threshold: 70/100, subject to all material acceptance criteria. Review the substantive evidence rather than tool choice, number of files, cosmetic formatting or exact folder paths. This is a challenge assessment, not a professional certification.

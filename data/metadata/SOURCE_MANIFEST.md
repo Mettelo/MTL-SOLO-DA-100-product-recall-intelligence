@@ -1,9 +1,3 @@
-# Source manifest template
+# Source provenance (optional template)
 
-Complete ../source_manifest.csv with actual retrieval date, source version, file size/row count, SHA256 where possible, rights and steps to derive the working file.
-
-Source: https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information
-
-Attribution: US CPSC public federal factual recall data (data.gov public-domain listing); cite CPSC, dates and RecallID; avoid third-party photos, text reproduction and trademarks.
-
-SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
+Record the source name, file or query, source/version date, retrieval date, coverage and licence/attribution, plus relevant fields and any preparation or exclusion decisions. The reviewer must be able to locate the same approved input. You may record this in your working analysis, delivery README or source_manifest.csv. File hashes or source-cell references are useful where relevant, but no duplicate manifest files are required.

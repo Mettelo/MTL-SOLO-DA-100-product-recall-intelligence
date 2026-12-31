@@ -1,0 +1,3 @@
+# Optional evidence table templates
+
+These header-only CSVs are provided as examples of possible working/output tables. They contain no source data, results or solutions. You are free to use a single workbook, notebook, SQL/BI model or other appropriate format. The content and evidence specified in the main project brief and deliverables determine acceptance, not exact column naming, order or number of exported files.

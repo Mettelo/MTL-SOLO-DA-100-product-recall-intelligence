@@ -1,28 +1,19 @@
 # Final submission — MTL-SOLO-DA-100
 
-Participant name: 
-GitHub username: 
-Assigned Mettelo delivery repository URL: 
-Final tag: v1.0-mettelo-submission
-Final commit SHA (record in portal after tagging; in this file give tag link or prior commit SHA; a commit cannot contain its own SHA): 
-Tag link: 
-Review access confirmed: 
+Participant / GitHub username:
+Mettelo delivery repository URL:
+Tag: v1.0-mettelo-submission
+Final commit SHA (record after tagging in submission channel):
 
-## Business recommendation
-Decision, actual evidence, primary comparator, stakeholder, proposed action, timeframe and follow-up KPI:
+## Deliverables
+- D1 — Recall notice and theme analysis (link):
+- D2 — Product recall intelligence review (link or accessible export):
+- D3 — Supplier assurance review plan (link or section):
 
-## Deliverable links
-- [ ] D1 requirements and source manifest: 
-- [ ] D2 editable analysis, clean data and method log: 
-- [ ] D3 summary, supporting CSVs, quality table and report: 
-- [ ] D4 test results and five source checks: 
-- [ ] D5 handover recommendations: 
-- [ ] D6 contributions and release/tag: 
+## Source and reproducibility
+Data source, version/retrieval date and approved data-pack location; chosen tools; instructions for inspecting/rerunning work:
 
-## Reproduction
-Data pack/public-source reference, version, tool/software versions and exact rerun instructions: 
+## Decision and limitations
+Main evidence-backed recommendation; source checks or validation evidence location; missing data, exclusions, limitations and unresolved issues; source/AI/third-party assistance disclosure:
 
-## Declaration
-Sources and licence; AI/third-party assistance and own contribution; excluded/unknown data; unresolved test status and limitations; privacy and reviewer access: 
-
-Self-assessment/rubric: 
+Review access confirmed:

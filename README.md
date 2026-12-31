@@ -1,109 +1,82 @@
-# Consumer Product Recall Intelligence
+# Product Recall Intelligence
 
-**Project:** MTL-SOLO-DA-100 · **Solo** · Retail · product safety / quality analyst · **Level:** beginner–intermediate · **Estimated effort:** 7–10 hours
+**Project:** MTL-SOLO-DA-100 · **Solo project**  
+**Career focus:** Retail quality / operations analyst · **Stakeholder:** Product Quality Lead
 
-## 1. The problem you will solve
-You are a solo analyst reporting to the **Product Quality Lead** in a simulated commission using real published data.
+## Business context and problem statement
 
-A retailer's quality lead can commission three supplier assurance themes. Public recall notices contain multiple hazards and product descriptions; simply counting JSON rows can inflate totals. Build a consistent 2025 notice-level count and coded themes, identify recurring issues for review, and avoid implying defect rates or individual harm.
+A retailer's supplier assurance team is reviewing publicly issued consumer product recall notices to decide which product-safety themes should receive additional assurance questions. A notice can refer to several hazards and products, so treating JSON child records as individual recalls would inflate the number of notices. The source also lacks a sales or exposure denominator, making recall counts unsuitable for estimating product risk rates.
 
-**Decision and success outcome:** Rank non-Unknown hazard codes by distinct recall count (tie alphabetical), show share and number of months present. Select up to three supported hazard themes; if missing coding is substantial, recommend an additional data-quality review rather than treating Unknown as a hazard priority. For each give a supplier assurance question, documentation request and monitoring cadence.
+## Your assignment
 
-**Scope:** US CPSC recalls dated 1 Jan–31 Dec 2025; recall notices, not market exposure or product defect rate; no injury detail, consumer contacts or images.
+Create a 2025 recall intelligence assessment that identifies recurring coded hazard themes and broad product categories, then recommend up to three supplier assurance priorities based on the number and recurrence of distinct published recall notices.
 
-## 2. Get your data before analysis
+**Scope:** US Consumer Product Safety Commission published recall notices dated 1 January–31 December 2025. Count distinct RecallID, with separate hazard and product tag mappings. Use factual categorical labels only; no injury/casualty detail, consumer contacts, images, exposure estimates or product defect-rate comparisons.
 
+## Data and resources
 
-## Exact input files
+**Data availability:** The official source is identified; the exact downloaded payload is still pending validation by Mettelo. Use the approved data pack once available or the specified official download if accessible. If neither opens, report the issue before starting.
 
-| Local filename | Official source |
+| Save as | Download / source |
 |---|---|
 | `cpsc_recalls_2025.json` | [Open/download](https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31) |
 
-**Publisher page:** [Source and documentation](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information)
+Open the date-filtered CPSC recall API response and save the JSON as `cpsc_recalls_2025.json`. Required fields: RecallID, RecallNumber, RecallDate, product type/category or short name as needed, and hazard names or descriptors. Use the [hazard coding guide](project/HAZARD_CODING_GUIDE.md) for consistent factual labels. If API access fails, use the official API documentation and the same date filter or request the Mettelo pack; do not substitute a partial sample.
 
-**Fallback:** [Publisher or documented alternative](https://catalog.data.gov/dataset/cpsc-recalls-data-service)
+**Publisher:** [Source and documentation](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information) · **Alternative access:** [Publisher or documented alternative](https://catalog.data.gov/dataset/cpsc-recalls-data-service). [Detailed download guide](data/DOWNLOAD_GUIDE.md) · [Source/access status](data/ACCESS_VERIFICATION.md).
 
-**Expected size/scope:** One year of JSON notices; small relative to full historical feed.
+**Attribution and handling:** US CPSC public federal factual recall data (data.gov public-domain listing); cite CPSC, dates and RecallID; avoid third-party photos, text reproduction and trademarks. Keep restricted or large original inputs outside the delivery repository; provide source links or an approved accessible data path instead.
 
-Click API URL; save response as cpsc_recalls_2025.json; use browser Save As or downloaded file. If API is unavailable, use CPSC API information from data.gov and retry with date filters; search https://www.cpsc.gov/Recalls by date to manually validate records, not substitute a partial sample without approval.
+## Analytical requirements
 
-**Required data fields:** RecallID, RecallNumber, RecallDate, Products[].Type/CategoryID or Name if needed, Hazards[].Name (or hazard descriptor per guide), Remedies[].Name; keep only necessary factual labels.
+Your approach is your decision. Your work must address the following questions and evidence requirements:
 
-**Licence and attribution:** US CPSC public federal factual recall data (data.gov public-domain listing); cite CPSC, dates and RecallID; avoid third-party photos, text reproduction and trademarks.
+1. Establish a unique recall-date dataset and count distinct notices by month, including a zero month only where complete source coverage supports it.
+2. Categorise hazard and product descriptions into documented, consistent labels; preserve unknown or ambiguous cases and avoid multiplying hazard × product children.
+3. Identify the recurring known hazard themes and broad categories using distinct-recall counts and shares of all notices. Quantify unknown coverage; multi-label counts may overlap.
+4. Select up to three assurance themes using count and recurrence across months, explain the data caveats and identify a supplier evidence question for each.
 
-**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
+## Tools and approach
 
+You may use any suitable analytical or reporting tools, including Excel, Power BI, Tableau, SQL, Python, R, Google Sheets, or a combination. A dashboard is not mandatory if an analytical report communicates the required evidence clearly. No specific language, software licence, dashboard layout or file format is prescribed. The submitted analytical work must be editable or reproducible with the chosen tools; a screenshot alone is not sufficient.
 
+## Expected deliverables
 
+### Deliverable 1 — Recall notice and theme analysis
+- An editable notice-level dataset with a separate unique recall–hazard mapping and recall–product-category mapping. Produce a monthly recall count table, distinct count and share for each coded theme, and explicit unknown-category coverage.
+- Document coding rules, exclusions, deduplication, and representative source notice checks. Retain only factual identifiers/dates and necessary short category labels.
 
-Follow [exact download and access guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md). Open approved files, inspect five source rows/cells, record provenance and source fields, then start analysis. Do not use an unapproved substitute. 
+Acceptable format: an editable workbook, SQL project, notebook/script, BI model, or equivalent working analysis with accessible supporting data or source references.
 
-## 3. Business questions
-Q1. How many unique notices were published per month in 2025?
+### Deliverable 2 — Product recall intelligence review
+- A recall intelligence report or dashboard showing monthly notice counts, recurring known hazard themes and broad category distribution, including the extent of unknown or ambiguous coding. Highlight the evidence behind the three proposed themes.
+- Label every count as distinct published recall notices and explain why overlap and lack of exposure denominator prevent product-risk conclusions.
 
-Q2. Which coded hazard themes have largest distinct notice counts?
+Acceptable format: dashboard, analytical report or presentation, with supporting figures/tables and an accessible export or preview if the authoring platform requires a licence or login.
 
-Q3. Which broad product categories appear most frequently?
+### Deliverable 3 — Supplier assurance review plan
+- A supplier assurance review plan for up to three known themes. For each show actual recall count/share and recurrence, one specific supplier question, evidence to request, accountable quality role and review cadence.
 
-Q4. How many notices have missing/unknown hazard or product category coding?
+Acceptable format: concise action brief, written recommendations or a clearly labelled recommendation section within Deliverable 2. The three outcomes must be identifiable; they need not be three separate files.
 
-Q5. Which three themes warrant supplier assurance review, and what evidence should be requested?
+## Acceptance criteria
 
-## 4. How to complete it
-1. Download JSON response and expand only RecallID, RecallNumber, RecallDate and separate arrays. Excel Power Query: create base query of IDs/dates; create reference queries for Hazards and Products separately, expand only one array per query.
-2. Use project/HAZARD_CODING_GUIDE.md to build categorical mapping. Keep a record of rule and review flag; do not use full prose as chart category. Assign Unknown when no supported label.
-3. De-duplicate pair keys, group distinct IDs by code; calculate shares against base count. Create month table with all 12 months, left join counts only after confirming complete response.
+The project is complete when all three outcomes are present and the following evidence can be reviewed:
 
-Illustrative example (fictional numbers): A recall with electrical and fire tags counts once overall and once in each relevant tag, so total tag counts may exceed recall count.
+- Unique 2025 recall IDs and monthly counts reconcile to the filtered base; out-of-range or duplicate records and missing data are documented.
+- Hazard and product mappings are separately deduplicated; unknowns are explicit and no cross-join inflation occurs. Individual tag counts cannot exceed base distinct notices.
+- Coding rules are consistent and representative source notice checks support the labels. Theme priorities use documented counts/recurrence and quantify coding coverage.
+- Recommendations are supplier-review questions, not claims about true incident rates, defect risks or product safety rankings. No personal contact or injury-detail data appear in outputs.
+- The chosen approach is reproducible or auditable from accessible working files and sources; key figures in the decision product match the analysis. Record representative independent source checks and material limitations in a location the reviewer can identify.
+- The submission is accessible to authorised Mettelo reviewers, and no unauthorised personal/restricted material or fabricated result is included.
 
-Tools: Excel/Power Query, Python or SQL; one reproducible approach is sufficient. Power BI optional. [Detailed analysis/output specification](project/ANALYSIS_SPECIFICATION.md) and [local build guide](project/LOCAL_BUILD_GUIDE.md).
+## How to submit
 
-## 5. Deliverables
-| ID | Required files | Specific acceptance evidence |
-|---|---|---|
-| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
-| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one recall ID for total; separate recall × distinct hazard/category tags; all filters/formulas/exclusion logic documented. |
-| D3 | `outputs/summary.csv`, `outputs/monthly_recalls.csv`, `outputs/recall_theme_priority.csv`, `data/processed/recall_hazard_bridge.csv`, `data/processed/recall_category_bridge.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
-| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
-| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
-| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
+1. Accept the Mettelo GitHub organisation invitation. Open your assigned delivery repository under [Mettelo](https://github.com/orgs/Mettelo/repositories), or create a **private repository owned by Mettelo** if you have permission. Recommended name: `MTL-SOLO-DA-100-<github-username>`. Use the assigned name if provided. If you cannot select Mettelo as owner, request provisioning rather than using a personal namespace.
+2. Complete the analysis in your delivery repository, not in this master challenge. Organise your work so a reviewer can locate the three deliverables, source references, calculations and evidence. The provided folders and CSV headers are optional starting points, not a requirement to create separate files for every check.
+3. Include a clear README in your delivery repository with the problem, tools used, source and version/access details, how to reproduce or inspect the analysis, links to the three deliverables, and any limitations or external/AI assistance. Commit your authored work; do not commit restricted or personal source data. Tag the final commit `v1.0-mettelo-submission`.
+4. Submit the repository URL, tag and final commit SHA through the designated Mettelo submission channel; ensure Mettelo reviewers can access all necessary materials. See [submission guide](submission/SUBMISSION_GUIDE.md).
 
-### Exact CSV outputs
+---
 
-| Path | Columns in order | Grain/required coverage |
-|---|---|---|
-| `data/processed/clean_data.csv` | `recall_id,recall_number,recall_date,month` | one recall ID for total; separate recall × distinct hazard/category tags |
-| `outputs/summary.csv` | `dimension,label,distinct_recalls,share_of_recalls,rank` | one row per hazard/category code, dimension identifies hazard or product; Unknown explicit |
-| `outputs/monthly_recalls.csv` | `month,distinct_recalls,unknown_hazard_recalls,unknown_category_recalls` | 12 rows, Jan–Dec (zero counts only when complete source confirms no notices). |
-| `outputs/recall_theme_priority.csv` | `hazard_code,distinct_recalls,share_of_recalls,months_present,review_rank,evidence_request` | Up to three known themes; no casualty or risk estimate. |
-| `data/processed/recall_hazard_bridge.csv` | `recall_id,hazard_code,rule,evidence_url,review_flag` | One row per distinct recall/hazard code. |
-| `data/processed/recall_category_bridge.csv` | `recall_id,category,rule,evidence_url,review_flag` | One row per distinct recall/category. |
-| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
-| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
-| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
-
-Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
-
-### Decision pack
-- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
-- Chart 1: Unique monthly recall notices across 2025.
-- Chart 2: Known hazard codes ranked by distinct recall count, Unknown separate.
-- Chart 3: Product category count and missing-coding coverage.
-- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
-- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
-
-## 6. Acceptance criteria
-- T1: All base IDs unique, 2025 RecallDate only; log out-of-range and duplicate records, reconcile count to source filtered response.
-- T2: Each hazard/category bridge pair unique; Unknown only when no valid tag; bridge ID exists in base; no cross-join multiplication.
-- T3: Each tag distinct count ≤ total base count; share=tag/total; monthly distinct totals sum exactly to base, tag shares may sum >100%.
-- T4: 12 monthly rows, known hazard priority rank/count and months_present reproducible; unknown coverage count separately; 5 source checks across months/categories.
-- T5: Use short coding labels and source evidence only; no consumer contacts, injury statistics, photos or defect-risk rate comparisons.
-
-Use [full acceptance criteria](project/ACCEPTANCE_CRITERIA.md), [assessment rubric](project/ASSESSMENT_RUBRIC.md) and validation log. Data ready, all D1–D6, correct checks, traceability and own Mettelo delivery repository are mandatory. Material errors block sign-off.
-
-## 7. Submit your work
-Create/use your assigned **private repository under the Mettelo GitHub organisation** (recommended naming pattern `MTL-SOLO-DA-100-<github-username>`, unless assigned another name). Never commit your solution to this master challenge. Accept invitation, select owner Mettelo, upload authored files, commit and tag `v1.0-mettelo-submission`. If organisation permission is missing, request provisioning. Submit exact URL, tag and final SHA using the designated Mettelo submission channel. Full [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission template](submission/FINAL_SUBMISSION.md).
-
-## 8. Project navigation
-[Getting started](project/GETTING_STARTED.md) · [Project brief](project/PROJECT_BRIEF.md) · [Data download](data/DOWNLOAD_GUIDE.md) · [Analysis specification](project/ANALYSIS_SPECIFICATION.md) · [Deliverables](project/DELIVERABLES.md) · [Acceptance](project/ACCEPTANCE_CRITERIA.md) · [Submission](submission/SUBMISSION_GUIDE.md)
+[Project brief](project/PROJECT_BRIEF.md) · [Deliverables](project/DELIVERABLES.md) · [Assessment rubric](project/ASSESSMENT_RUBRIC.md) · [Data access](data/DOWNLOAD_GUIDE.md) · [Submission guide](submission/SUBMISSION_GUIDE.md)

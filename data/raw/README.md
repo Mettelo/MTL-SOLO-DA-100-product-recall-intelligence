@@ -1,5 +1,3 @@
-# Raw inputs
+# Raw data
 
-SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
-
-See [download guide](../DOWNLOAD_GUIDE.md) for exact filenames, the source and fallbacks. Raw external files are ignored by Git by default; approved fixed extracts may be shared with attribution. Do not upload credentials, personal fields or restricted data.
+See the [download guide](../DOWNLOAD_GUIDE.md) for required names and access routes. Do not edit the original inputs. Keep restricted or large raw files outside GitHub and link the approved source or data pack within the delivery repository. Any checked-in fixed extract is the specified project input, not a solution.

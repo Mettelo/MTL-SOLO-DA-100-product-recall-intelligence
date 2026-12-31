@@ -1,0 +1,6 @@
+test_id,check,expected,actual,status,evidence,action
+T1,"Only 2025 dates and unique recall IDs in base.","Pass","","NOT_RUN","",""
+T2,"Bridge keys unique; missing tags explicitly Unknown.","Pass","","NOT_RUN","",""
+T3,"Tag counts distinct recall ID and ≤ overall count individually.","Pass","","NOT_RUN","",""
+T4,"Monthly unique recall totals reconcile; five source checks.","Pass","","NOT_RUN","",""
+T5,"No hazard occurrence rate, casualty statistics or risk ranking without exposure denominator.","Pass","","NOT_RUN","",""

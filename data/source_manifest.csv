@@ -1,0 +1,2 @@
+filename,source_url,retrieved_date,source_version,bytes,row_count,sha256,licence,transformation,notes
+"cpsc_recalls_2025.json","https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31","","","","","","","",""

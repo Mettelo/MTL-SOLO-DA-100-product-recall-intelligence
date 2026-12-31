@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+.env
+*.pbix.tmp
+/data/raw/*
+!/data/raw/README.md
+!/data/raw/j5dd_2017_2025.csv
+!/data/raw/registry_topics_2021_2025.csv
+/DataCoSupplyChainDataset.csv

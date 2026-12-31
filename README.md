@@ -32,10 +32,10 @@ Click API URL; save response as cpsc_recalls_2025.json; use browser Save As or d
 
 **Licence and attribution:** US CPSC public federal factual recall data (data.gov public-domain listing); cite CPSC, dates and RecallID; avoid third-party photos, text reproduction and trademarks.
 
-**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — original payload has not been downloaded or opened in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
+**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
 
 
-Read [download guide](data/DOWNLOAD_GUIDE.md) before importing. If the file is unavailable, follow the fallback above and contact Mettelo only if both routes fail; do not invent the dataset. Raw data goes in `data/raw/`. 
+Read [download guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md) before importing. If the file is unavailable, follow the fallback above and contact Mettelo only if both routes fail; do not invent the dataset. Raw data goes in `data/raw/`. 
 
 ## 3. Questions to answer
 
@@ -52,7 +52,7 @@ Q5 — Which supplier checks should be established?
 ## 4. How to complete the project
 
 1. Parse JSON response; filter exactly 2025 by RecallDate, validate distinct RecallID; keep dates and factual categories only.
-2. Create distinct recall-hazard and recall-product-category bridge rows; map blank to Unknown; avoid exploding both arrays into a cross join.
+2. Create distinct recall-hazard and recall-product-category bridge rows using the [hazard coding guide](project/HAZARD_CODING_GUIDE.md); map blank to Unknown; avoid exploding both arrays into a cross join.
 3. Count distinct recalls monthly, by hazard and product category; calculate share = distinct tagged recalls/total unique recalls; multi-tag shares may exceed 100% when summed.
 4. Identify persistent and concentrated hazard themes; use source recall detail for five verification samples, not images or injury narratives.
 5. Recommend three supplier review themes, owner and monitoring metric, recognising no denominator for product risk.
